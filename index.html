@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a1a2e',
+                        accent: '#e94560',
+                        secondary: '#16213e',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+        .portfolio-item:hover img { transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#hero" class="text-2xl font-bold text-primary">Portfolio<span class="text-accent">.</span></a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#hero" class="text-gray-600 hover:text-accent transition-colors">Home</a>
+                    <a href="#portfolio" class="text-gray-600 hover:text-accent transition-colors">Portfolio</a>
+                    <a href="#contact" class="text-gray-600 hover:text-accent transition-colors">Contact</a>
+                </div>
+                <button id="menu-btn" class="md:hidden text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-3 space-y-3">
+                <a href="#hero" class="block text-gray-600 hover:text-accent">Home</a>
+                <a href="#portfolio" class="block text-gray-600 hover:text-accent">Portfolio</a>
+                <a href="#contact" class="block text-gray-600 hover:text-accent">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="min-h-screen flex items-center bg-gradient-to-br from-primary via-secondary to-primary">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute -top-40 -right-40 w-80 h-80 bg-accent/10 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-accent/10 rounded-full blur-3xl"></div>
+        </div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <span class="inline-block px-4 py-2 bg-accent/10 text-accent rounded-full text-sm font-medium mb-6">Marketing Specialist</span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                        Turning Ideas Into <span class="text-accent">Impactful</span> Campaigns
+                    </h1>
+                    <p class="text-lg text-gray-300 mb-8 max-w-lg">
+                        Data-driven marketing strategies that deliver measurable results. Specializing in brand growth, digital campaigns, and customer engagement.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#portfolio" class="px-8 py-4 bg-accent text-white rounded-lg hover:bg-accent/90 transition-colors font-medium">View My Work</a>
+                        <a href="#contact" class="px-8 py-4 border-2 border-white/20 text-white rounded-lg hover:bg-white/10 transition-colors font-medium">Get In Touch</a>
+                    </div>
+                </div>
+                <div class="hidden lg:block fade-in">
+                    <div class="relative">
+                        <div class="w-full h-96 bg-gradient-to-br from-accent/20 to-accent/5 rounded-2xl flex items-center justify-center">
+                            <svg class="w-48 h-48 text-accent/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl sm:text-4xl font-bold text-primary mb-4">Featured Work</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">A selection of successful campaigns and projects that demonstrate strategic thinking and creative execution.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 mb-12 fade-in">
+                <button class="filter-btn active px-6 py-2 rounded-full bg-accent text-white font-medium transition-colors" data-filter="all">All</button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-white text-gray-600 hover:bg-accent hover:text-white font-medium transition-colors" data-filter="brand">Branding</button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-white text-gray-600 hover:bg-accent hover:text-white font-medium transition-colors" data-filter="digital">Digital</button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-white text-gray-600 hover:bg-accent hover:text-white font-medium transition-colors" data-filter="social">Social Media</button>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white fade-in" data-category="brand">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=600&h=400&fit=crop" alt="Brand Campaign" class="w-full h-full object-cover transition-transform duration-500">
+                        <div class="portfolio-overlay absolute inset-0 bg-primary/80 opacity-0 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="text-white font-medium">View Details</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-medium text-accent uppercase tracking-wide">Branding</span>
+                        <h3 class="text-xl font-bold text-primary mt-2 mb-2">Tech Startup Rebrand</h3>
+                        <p class="text-gray-600 text-sm">Complete brand identity overhaul resulting in 45% increase in brand recognition.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white fade-in" data-category="digital">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop" alt="Digital Campaign" class="w-full h-full object-cover transition-transform duration-500">
+                        <div class="portfolio-overlay absolute inset-0 bg-primary/80 opacity-0 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="text-white font-medium">View Details</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-medium text-accent uppercase tracking-wide">Digital</span>
+                        <h3 class="text-xl font-bold text-primary mt-2 mb-2">E-commerce Growth Campaign</h3>
+                        <p class="text-gray-600 text-sm">Multi-channel digital strategy that drove 200% increase in online sales.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white fade-in" data-category="social">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&h=400&fit=crop" alt="Social Media" class="w-full h-full object-cover transition-transform duration-500">
+                        <div class="portfolio-overlay absolute inset-0 bg-primary/80 opacity-0 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="text-white font-medium">View Details</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-medium text-accent uppercase tracking-wide">Social Media</span>
+                        <h3 class="text-xl font-bold text-primary mt-2 mb-2">Viral Social Campaign</h3>
+                        <p class="text-gray-600 text-sm">Social media campaign reaching 5M+ users with 300% engagement increase.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white fade-in" data-category="digital">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop" alt="Analytics Dashboard" class="w-full h-full object-cover transition-transform duration-500">
+                        <div class="portfolio-overlay absolute inset-0 bg-primary/80 opacity-0 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="text-white font-medium">View Details</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-medium text-accent uppercase tracking-wide">Digital</span>
+                        <h3 class="text-xl font-bold text-primary mt-2 mb-2">Performance Marketing</h3>
+                        <p class="text-gray-600 text-sm">Data-driven PPC campaigns achieving 350% ROI across all channels.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white fade-in" data-category="brand">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1542744094-3a31f272c490?w=600&h=400&fit=crop" alt="Product Launch" class="w-full h-full object-cover transition-transform duration-500">
+                        <div class="portfolio-overlay absolute inset-0 bg-primary/80 opacity-0 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="text-white font-medium">View Details</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-medium text-accent uppercase tracking-wide">Branding</span>
+                        <h3 class="text-xl font-bold text-primary mt-2 mb-2">Product Launch Strategy</h3>
+                        <p class="text-gray-600 text-sm">End-to-end launch campaign generating 10K+ pre-orders in first week.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item rounded-xl overflow-hidden shadow-lg bg-white fade-in" data-category="social">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1562577309-4932fdd64cd1?w=600&h=400&fit=crop" alt="Influencer Campaign" class="w-full h-full object-cover transition-transform duration-500">
+                        <div class="portfolio-overlay absolute inset-0 bg-primary/80 opacity-0 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="text-white font-medium">View Details</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-medium text-accent uppercase tracking-wide">Social Media</span>
+                        <h3 class="text-xl font-bold text-primary mt-2 mb-2">Influencer Partnership</h3>
+                        <p class="text-gray-600 text-sm">Strategic influencer collaborations driving 150% increase in followers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="fade-in">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-primary mb-4">Let's Work Together</h2>
+                    <p class="text-gray-600 mb-8">Ready to elevate your marketing strategy? Get in touch to discuss your project and explore how we can achieve your goals.</p>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Email</p>
+                                <p class="text-primary font-medium">hello@example.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Location</p>
+                                <p class="text-primary font-medium">New York, NY</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition-all" placeholder="Your name">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition-all" placeholder="your@email.com">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition-all resize-none" placeholder="Tell me about your project..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full px-8 py-4 bg-accent text-white rounded-lg hover:bg-accent/90 transition-colors font-medium">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-primary py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-400">&copy; 2026 Marketing Portfolio. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+            document.getElementById('menu-btn').addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                });
+            });
+
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-accent', 'text-white');
+                        b.classList.add('bg-white', 'text-gray-600');
+                    });
+                    btn.classList.remove('bg-white', 'text-gray-600');
+                    btn.classList.add('bg-accent', 'text-white');
+
+                    const filter = btn.dataset.filter;
+                    portfolioItems.forEach(item => {
+                        if (filter === 'all' || item.dataset.category === filter) {
+                            item.style.display = 'block';
+                            setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'translateY(0)'; }, 50);
+                        } else {
+                            item.style.opacity = '0';
+                            item.style.transform = 'translateY(20px)';
+                            setTimeout(() => { item.style.display = 'none'; }, 300);
+                        }
+                    });
+                });
+            });
+
+            document.getElementById('contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = e.target.querySelector('button');
+                const originalText = btn.textContent;
+                btn.textContent = 'Message Sent!';
+                btn.classList.add('bg-green-600');
+                btn.classList.remove('bg-accent', 'hover:bg-accent/90');
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.classList.remove('bg-green-600');
+                    btn.classList.add('bg-accent', 'hover:bg-accent/90');
+                    e.target.reset();
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
